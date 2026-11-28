@@ -37,6 +37,6 @@ network_mode = personal_cloud
 ```
 python main.py --enable-manager --listen
 
-http://10.6.14.15:8188
+http://xx.xx.xx.xx:8188
 ```
-
+![公众号](https://child-1323116912.cos.ap-guangzhou.myqcloud.com/picture_book_library_test/images/wechat.png)

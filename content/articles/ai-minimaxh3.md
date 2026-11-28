@@ -4,7 +4,7 @@ type: "article"
 series: "ai"
 date: 2026-09-28
 summary: "minimax h3 实战。"
-cover: "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=abstract%20neural%20network%20visualization%20glowing%20blue%20nodes%2C%20futuristic%20technology%20art&image_size=landscape_16_9"
+cover: "https://child-1323116912.cos.ap-guangzhou.myqcloud.com/picture_book_library/ai_images/minimax_h3_jiagou.png"
 tags:
   - 随笔
 status: "published"
