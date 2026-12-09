@@ -32,12 +32,30 @@ const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.t
       rel="stylesheet"
     />
     <title>{fullTitle}</title>
-    <!-- 不蒜子：详情页阅读数计数 -->
-    <script is:inline async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
   </head>
   <body class="text-gray-800">
     <Header />
     <slot />
     <Footer />
+    <!-- 内容卡片真实阅读数 / 留言数：一次性拉取 /api/stats 填充，失败静默降级 -->
+    <script is:inline>
+      (async () => {
+        const viewEls = document.querySelectorAll('[data-views-stat]');
+        const commentEls = document.querySelectorAll('[data-comments-stat]');
+        if (!viewEls.length && !commentEls.length) return;
+        try {
+          const res = await fetch('/api/stats');
+          const map = await res.json();
+          viewEls.forEach((el) => {
+            const v = map[el.dataset.viewsStat]?.views;
+            if (typeof v === 'number') el.textContent = v;
+          });
+          commentEls.forEach((el) => {
+            const v = map[el.dataset.commentsStat]?.comments;
+            if (typeof v === 'number') el.textContent = v;
+          });
+        } catch { /* 本地 dev 无 Functions 或接口失败时保留初始值 */ }
+      })();
+    </script>
   </body>
 </html>

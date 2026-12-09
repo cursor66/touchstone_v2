@@ -73,7 +73,7 @@ function remarkBracketMath() {
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://example.com',
+  site: 'https://www.tongquzhiyu.cv',
   integrations: [tailwind()],
   markdown: {
     // 支持 Markdown 中的 TeX 公式（$...$ / $$...$$ / \[...\] / \(...\)），构建期渲染为 KaTeX HTML

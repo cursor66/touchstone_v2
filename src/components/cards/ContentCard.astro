@@ -3,7 +3,8 @@
  * 内容卡片
  * 文章 / 视频 / 资源三种类型共用此卡片：
  * - type="video" 时封面右上角悬浮播放按钮
- * - 底部信息栏：发布时间 + 阅读数 + 评论数
+ * - 底部信息栏：发布时间 + 阅读数 + 评论数（真实数据由 /api/stats 客户端填充，
+ *   statKey 为内容 slug；未传 statKey 时保留静态值，供 design-system 演示）
  * - 通过 props 扩展，禁止复制样式新建相似卡片
  */
 import Icon from '../ui/Icon.astro';
@@ -14,11 +15,12 @@ interface Props {
   cover: string;
   type?: 'article' | 'video' | 'resource';
   date: Date;
+  statKey?: string;
   views?: number;
   comments?: number;
 }
 
-const { title, href, cover, type = 'article', date, views = 0, comments = 0 } = Astro.props;
+const { title, href, cover, type = 'article', date, statKey, views = 0, comments = 0 } = Astro.props;
 const dateText = date.toISOString().slice(0, 10);
 ---
 
@@ -41,9 +43,13 @@ const dateText = date.toISOString().slice(0, 10);
         <time datetime={dateText}>{dateText}</time>
       </span>
       <span class="flex items-center space-x-3">
-        <span class="flex items-center"><Icon name="eye" class="w-4 h-4 mr-1" />{views}</span>
+        <span class="flex items-center">
+          <Icon name="eye" class="w-4 h-4 mr-1" />
+          <span data-views-stat={statKey}>{views}</span>
+        </span>
         <a href={`${href}#comments`} class="flex items-center hover:text-blue-600 transition">
-          <Icon name="comment" class="w-3.5 h-3.5 mr-1" />{comments}
+          <Icon name="comment" class="w-3.5 h-3.5 mr-1" />
+          <span data-comments-stat={statKey}>{comments}</span>
         </a>
       </span>
     </div>

@@ -41,6 +41,12 @@ const { data } = entry;
 
       <h1 class="text-3xl font-bold text-gray-900 leading-tight mb-4">{data.title}</h1>
 
+      {/* 真实阅读数 / 留言数（/api/stats + comments 列表），接口失败时显示 0 */}
+      <div class="flex items-center space-x-4 text-sm text-gray-400 mb-6">
+        <span>阅读 <span id="view-count">0</span></span>
+        <span>留言 <span id="comment-count">0</span></span>
+      </div>
+
       {/* 视频页用播放器代替头图（无播放源时回退封面）；文章 / 资源页保留封面图 */}
       {(type !== 'video' || (!data.embedHtml && !data.videoUrl)) && (
         <img src={data.cover} alt={data.title} class="w-full rounded-xl mb-8" />
@@ -118,6 +124,8 @@ const { data } = entry;
   const parentInput = document.getElementById('comment-parent');
 
   function render(list) {
+    const cc = document.getElementById('comment-count');
+    if (cc) cc.textContent = list.length;
     if (!list.length) {
       listBox.innerHTML = '<p class="text-sm text-gray-400">还没有评论，来抢沙发。</p>';
       return;
